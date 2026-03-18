@@ -1,0 +1,7 @@
+node_modules/
+.next/
+data/
+memory/*.md
+!memory/.gitkeep
+config.json
+.env

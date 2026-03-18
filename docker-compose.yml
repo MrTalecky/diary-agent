@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - diary-data:/app/data
+      - diary-memory:/app/memory
+    restart: unless-stopped
+
+  sync:
+    build: .
+    command: ["npx", "tsx", "sync.ts"]
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - diary-data:/app/data
+      - diary-memory:/app/memory
+    restart: unless-stopped
+    depends_on:
+      - web
+
+volumes:
+  diary-data:
+  diary-memory:

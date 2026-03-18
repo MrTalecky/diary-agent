@@ -1,0 +1,21 @@
+{
+  "adapter": "petersburgedu",
+  "credentials": {
+    "token": "YOUR_JWT_TOKEN_HERE"
+  },
+  "student_id": "427455",
+  "sync_cron": "*/30 * * * *",
+  "llm": {
+    "base_url": "http://localhost:1234/v1",
+    "model": "qwen2.5-32b",
+    "api_key": "not-needed"
+  },
+  "alerts": {
+    "telegram_token": "YOUR_BOT_TOKEN",
+    "chat_id": "YOUR_CHAT_ID"
+  },
+  "thresholds": {
+    "warn_below": 3.5,
+    "alert_below": 3
+  }
+}
